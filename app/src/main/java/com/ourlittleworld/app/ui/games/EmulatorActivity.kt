@@ -1,6 +1,7 @@
 package com.ourlittleworld.app.ui.games
 
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.webkit.*
 import androidx.activity.ComponentActivity
@@ -63,8 +64,16 @@ class EmulatorActivity : ComponentActivity() {
                                     .build()
                                 WebView(context).apply {
                                     layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+                                    setLayerType(View.LAYER_TYPE_HARDWARE, null)
+                                    setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, true)
+                                    isVerticalScrollBarEnabled = false
+                                    isHorizontalScrollBarEnabled = false
+                                    overScrollMode = View.OVER_SCROLL_NEVER
                                     settings.javaScriptEnabled = true
                                     settings.domStorageEnabled = true
+                                    settings.databaseEnabled = true
+                                    settings.cacheMode = WebSettings.LOAD_DEFAULT
+                                    settings.setSupportZoom(false)
                                     settings.allowFileAccess = false
                                     settings.mediaPlaybackRequiresUserGesture = true
                                     settings.loadWithOverviewMode = true
@@ -96,7 +105,7 @@ class EmulatorActivity : ComponentActivity() {
                                         window.EJS_core='$core';
                                         window.EJS_gameName=${gameName.toJsString()};
                                         window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
-                                        window.EJS_startOnLoaded=true;
+                                        window.EJS_startOnLoaded=true;\n                                        window.EJS_browserMode="mobile";
                                         window.EJS_color='#B9D7FF';
                                         window.EJS_backgroundColor='#101629';
                                         </script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script></body></html>
