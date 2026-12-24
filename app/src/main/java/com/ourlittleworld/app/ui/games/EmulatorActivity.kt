@@ -89,7 +89,7 @@ class EmulatorActivity : ComponentActivity() {
                                     }
                                     val encoded = URLEncoder.encode(rom.name, "UTF-8")
                                     val core = when (system) {
-                                        "Nintendo DS" -> "desmume"
+                                        "Nintendo DS" -> "nds"
                                         "Game Boy Advance" -> "gba"
                                         else -> "gb"
                                     }
@@ -105,7 +105,7 @@ class EmulatorActivity : ComponentActivity() {
                                         window.EJS_core='$core';
                                         window.EJS_gameName=${gameName.toJsString()};
                                         window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
-                                        window.EJS_startOnLoaded=true;\n                                        window.EJS_browserMode="mobile";
+                                        window.EJS_startOnLoaded=true;
                                         window.EJS_color='#B9D7FF';
                                         window.EJS_backgroundColor='#101629';
                                         </script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script></body></html>
