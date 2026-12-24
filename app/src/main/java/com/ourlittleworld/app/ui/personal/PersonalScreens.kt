@@ -42,8 +42,7 @@ fun HomeScreen(modifier: Modifier = Modifier) {
     ) {
         Spacer(Modifier.height(12.dp))
         Text("OUR LITTLE WORLD", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
-        Text("Um mundo pequenininho,\nfeito por nós. ♡", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
-        Text("Um cantinho para desenhar, jogar e guardar os momentos que são só nossos.", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+        Text("Um mundo pequenininho. ♡", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
         Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE8E3FF)), shape = RoundedCornerShape(22.dp)) {
             Row(Modifier.fillMaxWidth().padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
@@ -59,7 +58,6 @@ fun HomeScreen(modifier: Modifier = Modifier) {
         HomeFeatureRow("Nosso Mundo", "Guardar lembranças especiais", "✦")
         HomeFeatureRow("Galeria", "Rever nossas imagens favoritas", "▧")
         Spacer(Modifier.weight(1f))
-        Text("feito por nós, para nós.", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.labelMedium)
     }
 }
 
@@ -143,8 +141,6 @@ fun OurWorldScreen(modifier: Modifier = Modifier) {
             Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(22.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("♡", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.displaySmall)
-                    Text("A primeira lembrança ainda está esperando.", fontWeight = FontWeight.SemiBold)
-                    Text("Comecem guardando um momento especial de hoje.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         } else {
@@ -207,8 +203,6 @@ fun GalleryScreen(modifier: Modifier = Modifier) {
             Box(Modifier.fillMaxWidth().weight(1f).clip(RoundedCornerShape(18.dp)).background(MaterialTheme.colorScheme.surfaceVariant).padding(22.dp), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("✧", color = MaterialTheme.colorScheme.secondary, style = MaterialTheme.typography.displaySmall)
-                    Text("A galeria está esperando por vocês.", fontWeight = FontWeight.SemiBold)
-                    Text("Adicionem desenhos exportados do Ateliê ou fotos favoritas.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         } else {

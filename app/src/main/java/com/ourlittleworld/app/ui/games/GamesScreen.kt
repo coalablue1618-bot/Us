@@ -82,8 +82,7 @@ fun GamesScreen(modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(18.dp), verticalArrangement = Arrangement.spacedBy(13.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("Nosso cantinho gamer", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
-                Text("Uma coleção pequena, só nossa. ♡", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Emuladores", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
             }
             Icon(Icons.Filled.SportsEsports, null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(34.dp))
         }
