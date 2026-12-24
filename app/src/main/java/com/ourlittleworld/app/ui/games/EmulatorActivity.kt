@@ -80,7 +80,7 @@ class EmulatorActivity : ComponentActivity() {
                                     }
                                     val encoded = URLEncoder.encode(rom.name, "UTF-8")
                                     val core = when (system) {
-                                        "Nintendo DS" -> "nds"
+                                        "Nintendo DS" -> "desmume"
                                         "Game Boy Advance" -> "gba"
                                         else -> "gb"
                                     }
