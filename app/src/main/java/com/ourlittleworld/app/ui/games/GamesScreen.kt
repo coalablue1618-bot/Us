@@ -26,18 +26,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.io.File
+import java.util.UUID
 
-private data class GameEntry(val uri: String, val name: String, val system: String)
+private data class GameEntry(val fileName: String, val name: String, val system: String)
 
 @Composable
 fun GamesScreen(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val prefs = remember { context.getSharedPreferences("our_little_world_games", 0) }
+    val romDirectory = remember { File(context.filesDir, "roms").apply { mkdirs() } }
     val games = remember {
         mutableStateListOf<GameEntry>().apply {
             prefs.getStringSet("roms", emptySet()).orEmpty().forEach { raw ->
                 val p = raw.split("|", limit = 3)
-                if (p.size == 3) add(GameEntry(p[0], p[1], p[2]))
+                if (p.size == 3 && File(romDirectory, p[0]).isFile) add(GameEntry(p[0], p[1], p[2]))
             }
         }
     }
@@ -50,20 +53,28 @@ fun GamesScreen(modifier: Modifier = Modifier) {
         else -> null
     }
     fun persist() {
-        prefs.edit().putStringSet("roms", games.map { "${it.uri}|${it.name}|${it.system}" }.toSet()).apply()
+        prefs.edit().putStringSet("roms", games.map { "${it.fileName}|${it.name.replace("|", " ")}|${it.system}" }.toSet()).apply()
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
-            runCatching { context.contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             val name = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
                 if (it.moveToFirst()) it.getString(0) else null
-            } ?: uri.lastPathSegment ?: "Jogo"
+            } ?: uri.lastPathSegment ?: "Jogo.gb"
             val system = systemFor(name)
-            if (system == null) Toast.makeText(context, "Formato não reconhecido. Use GB, GBC, GBA ou NDS.", Toast.LENGTH_LONG).show()
-            else if (games.none { it.uri == uri.toString() }) {
-                games.add(GameEntry(uri.toString(), name, system))
-                persist()
-                Toast.makeText(context, "Adicionado à nossa coleção! ♡", Toast.LENGTH_SHORT).show()
+            if (system == null) {
+                Toast.makeText(context, "Formato não reconhecido. Use GB, GBC, GBA ou NDS.", Toast.LENGTH_LONG).show()
+            } else {
+                runCatching {
+                    val fileName = UUID.randomUUID().toString() + "." + name.substringAfterLast('.').lowercase()
+                    val target = File(romDirectory, fileName)
+                    context.contentResolver.openInputStream(uri)?.use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+                        ?: error("Não foi possível ler o arquivo")
+                    games.add(GameEntry(fileName, name, system))
+                    persist()
+                    Toast.makeText(context, "Jogo adicionado à nossa estante! ♡", Toast.LENGTH_SHORT).show()
+                }.onFailure {
+                    Toast.makeText(context, "Não foi possível importar esse arquivo.", Toast.LENGTH_LONG).show()
+                }
             }
         }
     }
@@ -80,7 +91,7 @@ fun GamesScreen(modifier: Modifier = Modifier) {
             Row(Modifier.fillMaxWidth().padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text("A nossa estante", color = Color(0xFF343052), fontWeight = FontWeight.Bold)
-                    Text("Guarde aqui os jogos que você já tem no celular.", color = Color(0xFF514B70), style = MaterialTheme.typography.bodySmall)
+                    Text("Importe seus jogos e abra aqui mesmo, sem outro emulador instalado.", color = Color(0xFF514B70), style = MaterialTheme.typography.bodySmall)
                 }
                 Icon(Icons.Filled.Favorite, null, tint = Color(0xFF8A78C9), modifier = Modifier.size(28.dp))
             }
@@ -103,12 +114,12 @@ fun GamesScreen(modifier: Modifier = Modifier) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("✦", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
                     Text("Ainda não tem jogo por aqui", fontWeight = FontWeight.Bold)
-                    Text("Quando importar um arquivo, ele aparece nesta estante.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Importe um arquivo GB, GBC, GBA ou NDS para começar.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         } else {
             LazyColumn(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(9.dp), contentPadding = PaddingValues(bottom = 12.dp)) {
-                items(visible, key = { it.uri }) { game ->
+                items(visible, key = { it.fileName }) { game ->
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                         Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp)).background(Color(0xFFDCE8FF)), contentAlignment = Alignment.Center) {
@@ -119,21 +130,22 @@ fun GamesScreen(modifier: Modifier = Modifier) {
                                 Text(game.system, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
                             }
                             IconButton(onClick = {
-                                val intent = Intent(Intent.ACTION_VIEW).apply {
-                                    setDataAndType(Uri.parse(game.uri), "*/*")
-                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                }
-                                runCatching { context.startActivity(Intent.createChooser(intent, "Abrir jogo com…")) }
-                                    .onFailure { Toast.makeText(context, "Instale um emulador compatível para abrir este jogo.", Toast.LENGTH_LONG).show() }
-                            }) { Icon(Icons.Filled.PlayArrow, "Jogar", tint = MaterialTheme.colorScheme.primary) }
-                            IconButton(onClick = { games.remove(game); persist() }) {
-                                Icon(Icons.Filled.DeleteOutline, "Remover da coleção")
-                            }
+                                context.startActivity(Intent(context, EmulatorActivity::class.java).apply {
+                                    putExtra(EmulatorActivity.EXTRA_ROM_FILE, game.fileName)
+                                    putExtra(EmulatorActivity.EXTRA_GAME_NAME, game.name)
+                                    putExtra(EmulatorActivity.EXTRA_SYSTEM, game.system)
+                                })
+                            }) { Icon(Icons.Filled.PlayArrow, "Jogar agora", tint = MaterialTheme.colorScheme.primary) }
+                            IconButton(onClick = {
+                                File(romDirectory, game.fileName).delete()
+                                games.remove(game)
+                                persist()
+                            }) { Icon(Icons.Filled.DeleteOutline, "Remover da coleção") }
                         }
                     }
                 }
             }
         }
-        Text("Os arquivos são seus e ficam no aparelho. Para jogar, escolha um emulador compatível instalado.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text("O motor de jogo é carregado pela internet na primeira abertura. Seus arquivos importados ficam salvos no aparelho.", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
