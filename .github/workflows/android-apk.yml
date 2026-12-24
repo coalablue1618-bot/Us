@@ -1,58 +1,33 @@
 name: Build Our Little World APK
-
 on:
   workflow_dispatch:
   push:
     branches: [ main, master ]
-
 permissions:
   contents: write
-
 jobs:
   build-apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
-      - name: Checkout source
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      - uses: android-actions/setup-android@v3
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null
-          sdkmanager --install "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
-
-      - name: Set up Gradle 9.9.4
-        uses: gradle/actions/setup-gradle@v4
+          sdkmanager --install "platform-tools" "platforms;android-37" "build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '9.9.4'
-
-      # Mesma assinatura entre builds, para atualizar sem desinstalar
-      - name: Restore signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: signing-key-v1
-
-      - name: Create signing key if missing
-        run: |
-          mkdir -p ~/.android
-          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-
+          gradle-version: '9.2.1'
       - name: Build APK
         run: gradle --no-daemon :app:assembleRelease --stacktrace
-
       - name: Publish APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk OurLittleWorld.apk
-          gh release create "build-${{ github.run_number }}-${{ github.run_attempt }}" OurLittleWorld.apk --target "${{ github.sha }}" --title "Our Little World ${{ github.run_number }}" --notes "APK para instalar" --latest
+          gh release create "our-little-world-${{ github.run_number }}" OurLittleWorld.apk --target "${{ github.sha }}" --title "Our Little World ${{ github.run_number }}" --notes "Versão atualizada do Our Little World." --latest
