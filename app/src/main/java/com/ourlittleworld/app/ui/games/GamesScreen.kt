@@ -121,8 +121,8 @@ fun GamesScreen(modifier: Modifier = Modifier) {
                 items(visible, key = { it.fileName }) { game ->
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                         Row(Modifier.fillMaxWidth().padding(11.dp), verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp)).background(Color(0xFFDCE8FF)), contentAlignment = Alignment.Center) {
-                                Text("✦", color = Color(0xFF596A9C), style = MaterialTheme.typography.headlineSmall)
+                            Box(Modifier.size(48.dp).clip(RoundedCornerShape(13.dp)).background(Color(0xFFE8DFFF)), contentAlignment = Alignment.Center) {
+                                Text("✦", color = Color(0xFF6B578A), style = MaterialTheme.typography.headlineSmall)
                             }
                             Column(Modifier.weight(1f).padding(start = 11.dp)) {
                                 Text(game.name, fontWeight = FontWeight.SemiBold, maxLines = 2)

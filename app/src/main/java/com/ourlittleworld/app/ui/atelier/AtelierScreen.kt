@@ -76,15 +76,15 @@ import com.ourlittleworld.app.domain.model.PixelFrame
 import kotlinx.coroutines.delay
 
 private val atelierPalette = listOf(
-    0xFFB9D7FF.toInt(), // sky blue
+    0xFFD8C5FF.toInt(), // sky blue
     0xFFD2C2FF.toInt(), // lavender
-    0xFFA9B7FF.toInt(),
+    0xFFBFA7F3.toInt(),
     0xFFE8C9FF.toInt(),
     0xFFF3E8FF.toInt(),
-    0xFF8CC8D8.toInt(),
-    0xFF354563.toInt(),
+    0xFFB99BDA.toInt(),
+    0xFF46365E.toInt(),
     0xFFFFFFFF.toInt(),
-    0xFF22263D.toInt(),
+    0xFF292238.toInt(),
     0xFFEA9EBD.toInt(),
 )
 
@@ -94,7 +94,7 @@ fun AtelierScreen(viewModel: AtelierViewModel, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     var pendingBitmap by remember { mutableStateOf<Bitmap?>(null) }
     var showColorDialog by remember { mutableStateOf(false) }
-    var customHex by remember { mutableStateOf("#B9D7FF") }
+    var customHex by remember { mutableStateOf("#D8C5FF") }
 
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("image/png"),
@@ -188,7 +188,7 @@ fun AtelierScreen(viewModel: AtelierViewModel, modifier: Modifier = Modifier) {
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle("Paleta", "Azuis, lavandas e cores para suas criações", Modifier.weight(1f))
+                    SectionTitle("Paleta", "Lavandas, roxos e cores para suas criações", Modifier.weight(1f))
                     Box(
                         modifier = Modifier.size(30.dp).clip(CircleShape)
                             .background(Color(state.selectedColor)),
@@ -210,7 +210,7 @@ fun AtelierScreen(viewModel: AtelierViewModel, modifier: Modifier = Modifier) {
                             color = Color(color),
                             border = BorderStroke(
                                 width = if (selected) 3.dp else 1.dp,
-                                color = if (selected) MaterialTheme.colorScheme.primary else Color(0xFF66718D),
+                                color = if (selected) MaterialTheme.colorScheme.primary else Color(0xFF82709D),
                             ),
                             onClick = { viewModel.selectColor(color) },
                         ) {}
@@ -233,7 +233,7 @@ fun AtelierScreen(viewModel: AtelierViewModel, modifier: Modifier = Modifier) {
                     val selected = layer.id == state.selectedLayerId
                     Surface(
                         onClick = { viewModel.selectLayer(layer.id) },
-                        color = if (selected) Color(0xFF293B5A) else MaterialTheme.colorScheme.surfaceVariant,
+                        color = if (selected) Color(0xFF3D2D52) else MaterialTheme.colorScheme.surfaceVariant,
                         shape = RoundedCornerShape(12.dp),
                         border = if (selected) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
                     ) {
@@ -380,7 +380,7 @@ fun AtelierScreen(viewModel: AtelierViewModel, modifier: Modifier = Modifier) {
             title = { Text("Adicionar cor") },
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("Digite uma cor hexadecimal, por exemplo #9CB8FF.")
+                    Text("Digite uma cor hexadecimal, por exemplo #CBB7F6.")
                     OutlinedTextField(
                         value = customHex,
                         onValueChange = { customHex = it },
@@ -419,7 +419,7 @@ private fun ToolButton(
     Surface(
         onClick = { viewModel.selectTool(tool) },
         shape = RoundedCornerShape(14.dp),
-        color = if (selected) Color(0xFF334969) else MaterialTheme.colorScheme.surfaceVariant,
+        color = if (selected) Color(0xFF3D2D52) else MaterialTheme.colorScheme.surfaceVariant,
         border = if (selected) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
     ) {
         Column(
@@ -453,7 +453,7 @@ private fun FrameThumbnail(
     Surface(
         onClick = onClick,
         shape = RoundedCornerShape(12.dp),
-        color = if (selected) Color(0xFF334969) else MaterialTheme.colorScheme.surfaceVariant,
+        color = if (selected) Color(0xFF3D2D52) else MaterialTheme.colorScheme.surfaceVariant,
         border = if (selected) BorderStroke(1.dp, MaterialTheme.colorScheme.primary) else null,
     ) {
         Column(
@@ -466,7 +466,7 @@ private fun FrameThumbnail(
                 bitmap = image,
                 contentDescription = null,
                 filterQuality = FilterQuality.None,
-                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF18233A)),
+                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(6.dp)).background(Color(0xFF211A2B)),
             )
             Text("${index + 1}", style = MaterialTheme.typography.labelSmall)
         }
@@ -478,5 +478,5 @@ private fun contrastingColor(argb: Int): Color {
     val green = (argb shr 8) and 0xFF
     val blue = argb and 0xFF
     val luminance = (0.299 * red + 0.587 * green + 0.114 * blue) / 255.0
-    return if (luminance > 0.58) Color(0xFF28324B) else Color.White
+    return if (luminance > 0.58) Color(0xFF30243F) else Color.White
 }

@@ -40,14 +40,14 @@ class EmulatorActivity : ComponentActivity() {
             OurLittleWorldTheme {
                 var loading by remember { mutableStateOf(true) }
                 var failed by remember { mutableStateOf(false) }
-                Column(Modifier.fillMaxSize().background(Color(0xFF101629))) {
-                    Row(Modifier.fillMaxWidth().background(Color(0xFF19233A)).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.fillMaxSize().background(Color(0xFF17121F))) {
+                    Row(Modifier.fillMaxWidth().background(Color(0xFF211A2B)).padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         IconButton(onClick = { finish() }) {
                             Icon(Icons.Filled.ArrowBack, contentDescription = "Voltar", tint = Color(0xFFD2C2FF))
                         }
                         Column(Modifier.weight(1f)) {
                             Text(gameName, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1)
-                            Text(system, color = Color(0xFFB9D7FF), style = MaterialTheme.typography.labelSmall)
+                            Text(system, color = Color(0xFFD8C5FF), style = MaterialTheme.typography.labelSmall)
                         }
                         if (loading) CircularProgressIndicator(Modifier.size(22.dp), color = Color(0xFFD2C2FF), strokeWidth = 2.dp)
                     }
@@ -97,7 +97,7 @@ class EmulatorActivity : ComponentActivity() {
                                         <!doctype html><html><head>
                                         <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
                                         <meta charset="utf-8"><style>
-                                        html,body,#game{margin:0;width:100%;height:100%;background:#101629;overflow:hidden}
+                                        html,body,#game{margin:0;width:100%;height:100%;background:#17121F;overflow:hidden}
                                         body{display:flex;align-items:center;justify-content:center}
                                         </style></head><body><div id="game"></div><script>
                                         window.EJS_player='#game';
@@ -106,8 +106,8 @@ class EmulatorActivity : ComponentActivity() {
                                         window.EJS_gameName=${gameName.toJsString()};
                                         window.EJS_pathtodata='https://cdn.emulatorjs.org/stable/data/';
                                         window.EJS_startOnLoaded=true;
-                                        window.EJS_color='#B9D7FF';
-                                        window.EJS_backgroundColor='#101629';
+                                        window.EJS_color='#D8C5FF';
+                                        window.EJS_backgroundColor='#17121F';
                                         </script><script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script></body></html>
                                     """.trimIndent()
                                     loadDataWithBaseURL("https://appassets.androidplatform.net/assets/", html, "text/html", "UTF-8", null)

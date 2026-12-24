@@ -90,7 +90,7 @@ fun PixelCanvas(
     val image = remember(current, width, height) { current?.let { frameImage(it, width, height) } }
     val onionImage = remember(previous, width, height) { previous?.let { frameImage(it, width, height) } }
     val checkerboard = remember(width, height) {
-        val colors = IntArray(width * height) { if ((it % width + it / width) % 2 == 0) 0xFF26334D.toInt() else 0xFF1F2B43.toInt() }
+        val colors = IntArray(width * height) { if ((it % width + it / width) % 2 == 0) 0xFF30243F.toInt() else 0xFF261D33.toInt() }
         Bitmap.createBitmap(colors, width, height, Bitmap.Config.ARGB_8888).asImageBitmap()
     }
 
@@ -99,7 +99,7 @@ fun PixelCanvas(
             .fillMaxWidth()
             .height(320.dp)
             .clip(RoundedCornerShape(22.dp))
-            .background(Color(0xFF111A2D)),
+            .background(Color(0xFF17121F)),
     ) {
         Canvas(
             modifier = Modifier
@@ -130,7 +130,7 @@ fun PixelCanvas(
             }
 
             if (state.showGrid && cellSize >= 4f) {
-                val gridColor = Color(0x665A6B8F)
+                val gridColor = Color(0x665F4C73)
                 for (x in 0..document.width) {
                     val xPosition = left + x * cellSize
                     drawLine(gridColor, Offset(xPosition, top), Offset(xPosition, top + boardHeight), strokeWidth = 0.7f)

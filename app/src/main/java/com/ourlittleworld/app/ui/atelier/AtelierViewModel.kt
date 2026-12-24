@@ -25,7 +25,7 @@ data class AtelierUiState(
     val frameIndex: Int = 0,
     val selectedLayerId: String = "",
     val selectedTool: PixelTool = PixelTool.PENCIL,
-    val selectedColor: Int = 0xFFB9D7FF.toInt(),
+    val selectedColor: Int = 0xFFD8C5FF.toInt(),
     val showGrid: Boolean = true,
     val onionSkin: Boolean = false,
     val zoom: Float = 1f,
